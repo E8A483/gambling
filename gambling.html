@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gambling</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Never give up on your dreams, keep gambling!</h1>
+    <div><img src="gambling1.jpg" alt="" class="pic"><img src="miner-gambling.gif" class="pic" alt=""></div>
+    <div id="pstart">
+        <button id="start" onclick="start()" style="display:block; margin: 0 auto;">BEGIN GAMBLING</button>
+    </div>
+    <div id="main">
+        <div id="aatm">
+            <label for="">withdraw money from the atm: </label>
+            <input type="text" id="atm" onchange="add()">
+        </div>
+    </div>
+    <script>
+        function start(){
+            document.getElementById("pstart").style.display = "none";
+            document.getElementById("main").style.display = "block";
+        }
+        let money = 0;
+        money = Math.floor(money);
+        let broke = true
+        function add(){
+            money += Math.floor(document.getElementById("atm").value);
+            document.getElementById("aatm").style.display = "none";
+            if(money > 0){broke = false; main();}
+        }
+        
+
+
+
+    </script>
+</body>
+</html>
