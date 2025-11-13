@@ -11,11 +11,24 @@
     <div><img src="gambling1.jpg" alt="" class="pic"><img src="miner-gambling.gif" class="pic" alt=""></div>
     <div id="pstart">
         <button id="start" onclick="start()" style="display:block; margin: 0 auto;">BEGIN GAMBLING</button>
+       <!-- <button id="start" onclick="test()" style="display:block; margin: 0 auto;">test</button>-->
     </div>
     <div id="main">
         <div id="aatm">
             <label for="">withdraw money from the atm: </label>
             <input type="text" id="atm" onchange="add()">
+        </div>
+        <div id="mainer" style="display: none;">
+            <div id="bet">
+            <label for="">place your bet: </label>
+            <input type="text" id="bet1" onchange="bbet(10)"> <!-- this is fixed at 10 for testing change this-->
+            </div>
+ 
+            <p id="dealer1"> </p> <p id="dealer2"> </p>
+            <br>
+            <p id="stats"> </p>
+            <br>
+            <p id="hand"> </p>
         </div>
     </div>
     <script>
@@ -31,8 +44,126 @@
             document.getElementById("aatm").style.display = "none";
             if(money > 0){broke = false; main();}
         }
-        
+        let time = new Date(); // "random"numbergen by taking the current ms
+        let bet = 0;
+        function main(){
+            document.getElementById("mainer").style.display = "block";
+            let dealer1 = 0;
+            let dealer2 = 0;
+            let dealertot = 0;
+            let hand1 = 0;
+            let hand2 = 0;
+            let handtot = 0;
+            while(broke == false){
+                document.getElementById("dealer1").innerHTML = "🂠"
+                document.getElementById("dealer2").innerHTML = "🂠"
+                // dealers first draw
+                    
+                    let randy = time.getMilliseconds();
+                    while(randy > 14){
+                        randy = randy%10
+                    }
+                    draw(randy,dealer1,dealer2)
+                    randy = time.getMilliseconds();
+                    while(randy > 14){
+                        randy = randy%10
+                    }
+                    draw(randy,dealer2,dealer1)
+                    randy = time.getMilliseconds();
+                    while(randy > 14){
+                        randy = randy%10
+                    }
+                    draw(randy,hand1,hand2)
+                    randy = time.getMilliseconds();
+                    while(randy > 14){
+                        randy = randy%10
+                    }
+                    draw(randy,hand2,hand1)
+                    dealertot = dealer1+dealer2;
+                    handtot = hand1+hand2;
+                    if(dealertot>handtot){
+                        document.getElementById("stats").innerHTML = "LOOOSERRR"
 
+                    }
+                    else if(dealertot<handtot){
+                        document.getElementById("stats").innerHTML = "WINNNARRR"
+                    }
+                    else{
+                        document.getElementById("stats").innerHTML = "tie"
+                    }
+                }
+
+            }
+        
+        //let ttest;
+        //function test(){ttest = time.getMilliseconds()}
+        function bbet(x){
+            let bet = x;
+        }
+        function draw(randy,drawn,drawing){
+                switch (randy) {
+                        case 1:
+                            if(drawn+drawing>10){drawing = 1}
+                            else{drawing = 11}
+                            document.getElementById("drawing").innerHTML = "🂡"
+
+                            break;
+                        case 2:
+                            drawing = 2;
+                            document.getElementById("drawing").innerHTML = "🂢"
+                            break;
+                        case 3: 
+                            drawing = 3;
+                            document.getElementById("drawing").innerHTML = "🂣"
+                            break;
+                        case 4: 
+                            drawing = 4;
+                            document.getElementById("drawing").innerHTML = "🂤"
+                            break;    
+                        case 5: 
+                            drawing = 5;
+                            document.getElementById("drawing").innerHTML = "🂥"
+                            break;
+                        case 6: 
+                            drawing = 6;
+                            document.getElementById("drawing").innerHTML = "🂦"
+                            break;
+                        case 7: 
+                           drawing  = 7;
+                            document.getElementById("drawing").innerHTML = "🂧"
+                            break;
+                        case 8: 
+                            drawing = 8;
+                            document.getElementById("drawing").innerHTML = "🂨"
+                            break;
+                        case 9: 
+                           drawing  = 9;
+                            document.getElementById("drawing").innerHTML = "🂩"
+                            break;
+                        case 10: 
+                            drawing = 10;
+                            document.getElementById("drawing").innerHTML = "🂪"
+                            break;
+                        case 11: 
+                            drawing = 10;
+                            document.getElementById("drawing").innerHTML = "🂫"
+                            break;
+                        case 12: 
+                           drawing  = 10;
+                            document.getElementById("drawing").innerHTML = "🂬"
+                            break;
+                        case 13: 
+                            drawing = 10;
+                            document.getElementById("drawing").innerHTML = "🂭"
+                            break;
+                        case 14: 
+                            drawing = 10;
+                            document.getElementById("drawing").innerHTML = "🂮"
+                            break;
+                        default:
+                            break;
+                    }
+        }
 
 
     </script>
