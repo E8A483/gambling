@@ -24,7 +24,7 @@
             <input type="text" id="bet1" onchange="bbet(document.getElementById('bet1').value)"> <!-- this is fixed at 10 for testing change this-->
             </div>
  
-            <a id="dealer1">🂠</a><a id="dealer2">🂠</a>
+            <a id="dealer1">🂠</a><a id="dealer2">🂠</a><a id="dealer3"></a><a id="dealer4"></a>
             <br>
             <div id="stats">
                 <p>total money:<a id="moneystat"></a></p>
@@ -33,7 +33,7 @@
                 <p>hand:<a id="handstat"></a></p>
             </div>
             <br>
-            <a id="hand1">🂠</a><a id="hand2">🂠</a>
+            <a id="hand1">🂠</a><a id="hand2">🂠</a><a id="hand3"></a><a id="hand4"></a>
             <div id="buttons" style="display: inherit;">
                 <button type="button" id="hit" style="display: none;" onclick="hit()">hit</button>
                 <button type="button" id="stand" style="display: none;" onclick="stand()">stand</button>
@@ -43,9 +43,13 @@
     <script>
         let dealer1 = 0;
         let dealer2 = 0;
+        let dealer3 = 0;
+        let dealer4 = 0;
         let dealertot = 0;
         let hand1 = 0;
         let hand2 = 0;
+        let hand3 = 0;
+        let hand4 = 0;
         let handtot = 0;
         function start(){
             document.getElementById('pstart').style.display = "none";
@@ -151,8 +155,8 @@
                     
                     
                     
-                    dealertot = dealer1+dealer2;
-                    handtot = hand1+hand2;
+                    dealertot = dealer1+dealer2+dealer3+dealer4;
+                    handtot = hand1+hand2+hand3+hand4;
                     if(dealertot>handtot){
                         document.getElementById("stats").innerHTML = "LOOOSERRR"
 
@@ -187,14 +191,61 @@
         //function test(){ttest = time.getMilliseconds()}
         let hitcounter = 0;
         function hit(){
+            
             document.getElementById("stand").style.display="block";
-            hand2=draw(hand1,hand2,"hand2")
-            document.getElementById("dealerstat").innerHTML = dealer1+dealer2;
-            document.getElementById("handstat").innerHTML = hand1+hand2;
+            
+            if(hitcounter == 0){hand2=draw(hand1,hand2,"hand2")}
+            else if(hitcounter == 1){hand1=draw(hand2,hand1,"hand1")}
+            else if(hitcounter == 2){hand3=draw(hand2+hand1,hand3,"hand3")}
+            else if(hitcounter == 3){hand4=draw(hand2+hand1+hand3,hand4,"hand4")}
+            document.getElementById("dealerstat").innerHTML = dealer1+dealer2+dealer3+dealer4;
+            document.getElementById("handstat").innerHTML = hand1+hand2+hand3+hand4;
+            handtot = hand1+hand2+hand3+hand4;
+            if(handtot >21){
+                document.getElementById("handstat").innerHTML = "bust";
+                document.getElementById("hit").style.display =  "none";
+                document.getElementById("stand").style.display =  "none";
+                handtot = 0;
+                document.getElementById("betstat").innerHTML = "house wins";
+                money -= bet;
+                document.getElementById("moneystat").innerHTML = money;
+                //run it back from bet
+            }
             hitcounter++;
         }
         function stand(){
-            
+            hitcounter = 0;
+            dealertot = dealer1+dealer2+dealer3+dealer4;
+            while(dealertot < 17){
+                if(hitcounter == 0){dealer1=draw(dealer2,dealer1,"dealer1")}
+                else if(hitcounter == 1){dealer3=draw(dealer1+dealer2,dealer3,"dealer3")}
+                else if(hitcounter == 2){dealer4=draw(dealer1+dealer2+dealer3,dealer4,"dealer4")}
+                dealertot = dealer1+dealer2+dealer3+dealer4;
+                document.getElementById("dealerstat").innerHTML = dealertot;
+                hitcounter++;
+            }
+            if(dealertot >21){
+                document.getElementById("dealerstat").innerHTML = "bust";
+                document.getElementById("hit").style.display =  "none";
+                document.getElementById("stand").style.display =  "none";
+                dealertot = 0;
+            }
+            if(dealertot>handtot){
+                document.getElementById("betstat").innerHTML = "house wins";
+                money -= bet;
+                document.getElementById("moneystat").innerHTML = money;
+                //run it back from bet
+            }
+            else if(handtot>dealertot){
+                document.getElementById("betstat").innerHTML = "player wins";
+                money += bet;
+                document.getElementById("moneystat").innerHTML = money;
+                //run it back from bet
+            }
+            else{
+                document.getElementById("betstat").innerHTML = "tie";
+                //run it back from bet
+            }
         }
 
 
