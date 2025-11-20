@@ -35,8 +35,14 @@
             <br>
             <a id="hand1">🂠</a><a id="hand2">🂠</a><a id="hand3"></a><a id="hand4"></a>
             <div id="buttons" style="display: inherit;">
-                <button type="button" id="hit" style="display: none;" onclick="hit()">hit</button>
-                <button type="button" id="stand" style="display: none;" onclick="stand()">stand</button>
+                <div id="moves" style="display: none;">
+                    <button type="button" id="hit"  onclick="hit()">hit</button>
+                <button type="button" id="stand"  onclick="stand()">stand</button>
+                </div>
+                <div id="end" style="display: none;">
+                    <button type="button" id="again"  onclick="runItBack()">another!</button>
+                <button type="button" id="leave"  onclick="quit()">quit...</button>
+                </div>
             </div>
         </div>
     </div>
@@ -56,8 +62,8 @@
             document.getElementById('main').style.display = "block";
         }
 
-        let money = 0;
-        money = Math.floor(money);
+        let  money = 0;
+        money = Math.ceil(money);
         let broke = true
         function add(){
             money += Math.floor(document.getElementById('atm').value);
@@ -67,6 +73,7 @@
         }
         let time = new Date(); // "random"numbergen by taking the current ms
         let bet = 0;
+        bet = Math.ceil(bet);
         let randy = 0;
         function draw(drawn,drawing,fdrawing){
                     time = new Date();
@@ -180,10 +187,11 @@
             hand1 = 0;
             hand2 = 0;
             dealer2 = draw(dealer1,dealer2,"dealer2")
+            document.getElementById("moves").style.display = "block";
             document.getElementById("bet").style.display="none";
             document.getElementById("hit").style.display="block";
             document.getElementById("moneystat").innerHTML = money;
-            document.getElementById("betstat").innerHTML = bet;
+            document.getElementById("betstat").innerHTML = Math.ceil(bet);
             document.getElementById("dealerstat").innerHTML = dealer1+dealer2;
             document.getElementById("handstat").innerHTML = hand1+hand2;
         }
@@ -210,6 +218,7 @@
                 money -= bet;
                 document.getElementById("moneystat").innerHTML = money;
                 //run it back from bet
+                document.getElementById("end").style.display = "block"
             }
             hitcounter++;
         }
@@ -235,20 +244,31 @@
                 money -= bet;
                 document.getElementById("moneystat").innerHTML = money;
                 //run it back from bet
+                document.getElementById("end").style.display = "block"
+                document.getElementById("moves").style.display = "none"                
             }
             else if(handtot>dealertot){
                 document.getElementById("betstat").innerHTML = "player wins";
                 money += bet;
                 document.getElementById("moneystat").innerHTML = money;
                 //run it back from bet
+                document.getElementById("end").style.display = "block"
+                document.getElementById("moves").style.display = "none"                
             }
             else{
                 document.getElementById("betstat").innerHTML = "tie";
                 //run it back from bet
+                document.getElementById("end").style.display = "block"
+                document.getElementById("moves").style.display = "none"                
             }
         }
+        function runItBack(){
+            document.getElementById("bet").style.display = "block"
 
+        }
+        function quit(){
 
+        }
     </script>
 </body>
 </html>
