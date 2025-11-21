@@ -38,6 +38,7 @@
                 <div id="moves" style="display: none;">
                     <button type="button" id="hit"  onclick="hit()">hit</button>
                 <button type="button" id="stand"  onclick="stand()">stand</button>
+                <button type="button" id="insur"style="display: none;"  onclick="insura()">insurrance</button>                
                 </div>
                 <div id="end" style="display: none;">
                     <button type="button" id="again"  onclick="runItBack()">another!</button>
@@ -75,6 +76,7 @@
         let bet = 0;
         bet = Math.ceil(bet);
         let randy = 0;
+        let insurance = false;
         function draw(drawn,drawing,fdrawing){
                     time = new Date();
                     randy = time.getMilliseconds();
@@ -187,6 +189,9 @@
             hand1 = 0;
             hand2 = 0;
             dealer2 = draw(dealer1,dealer2,"dealer2")
+            if(dealer2 === 11){
+                document.getElementById("insur").style.display = "block"
+            }
             document.getElementById("moves").style.display = "block";
             document.getElementById("bet").style.display="none";
             document.getElementById("hit").style.display="block";
@@ -226,7 +231,18 @@
             hitcounter = 0;
             dealertot = dealer1+dealer2+dealer3+dealer4;
             while(dealertot < 17){
-                if(hitcounter == 0){dealer1=draw(dealer2,dealer1,"dealer1")}
+                if(hitcounter == 0){
+                    dealer1=draw(dealer2,dealer1,"dealer1")
+                    if(insurance){
+                        if(dealer2 === 10){
+                            money += bet*3;
+                            insurance = false;
+                        }
+                        else{
+                            insurance = false;
+                        }
+                    }
+                }
                 else if(hitcounter == 1){dealer3=draw(dealer1+dealer2,dealer3,"dealer3")}
                 else if(hitcounter == 2){dealer4=draw(dealer1+dealer2+dealer3,dealer4,"dealer4")}
                 dealertot = dealer1+dealer2+dealer3+dealer4;
@@ -268,6 +284,10 @@
         }
         function quit(){
 
+        }
+        function insura(){
+            insurance = true;
+            document.getElementById("insur").style.display = "none"
         }
     </script>
 </body>
